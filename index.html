@@ -3,38 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JUVRIX — Interactive Digital Experiences</title>
-  <meta name="description" content="Modern interactive Birthday & New Year 2027 surprise websites. Personalise in minutes and share a private link." />
+  <title>JUVRIX — Cute Interactive Digital Surprises</title>
+  <meta name="description" content="Cute, personalised interactive Birthday & New Year 2027 surprise websites. Customise in minutes and share a private link." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf9f6;
-      --surface: rgba(255, 255, 255, 0.78);
+      --bg: #fffbf9;
+      --surface: rgba(255, 255, 255, 0.80);
       --surface-solid: #ffffff;
-      --ink: #111318;
-      --muted: #5a606e;
-      --border: rgba(17, 19, 24, 0.1);
-      --border-strong: rgba(17, 19, 24, 0.22);
-      --accent: #e11d48;
-      --success: #15803d;
-      --radius: 18px;
-      --shadow: 0 12px 34px rgba(17, 19, 24, 0.06);
+      --ink: #2b2129;
+      --muted: #766773;
+      --border: rgba(255, 117, 159, 0.18);
+      --border-strong: rgba(255, 117, 159, 0.38);
+      --accent: #ff5c8a;
+      --accent-soft: #ffe4ee;
+      --lavender: #efe9ff;
+      --gold: #f5b942;
+      --success: #16a34a;
+      --radius: 24px;
+      --shadow: 0 14px 36px rgba(255, 92, 138, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 214, 230, 0.55), transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(227, 218, 255, 0.55), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 237, 213, 0.45), transparent 50%),
+        var(--bg);
       color: var(--ink);
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Fullscreen Interactive 3D Canvas */
+    /* Fullscreen 3D Snow, Stars & Hearts Canvas */
     #bg3d {
       position: fixed;
       inset: 0;
@@ -54,7 +61,7 @@
 
     .container {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -64,7 +71,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(250, 249, 246, 0.78);
+      background: rgba(255, 251, 249, 0.78);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
@@ -78,28 +85,27 @@
     }
     .brand {
       font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.16em;
+      font-size: 1.2rem;
+      letter-spacing: 0.14em;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      color: var(--ink);
     }
-    .brand-mark {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      background: var(--ink);
-      transform: rotate(45deg);
+    .brand-spark {
+      color: var(--accent);
+      font-size: 1.1rem;
+      line-height: 1;
     }
     .nav-links {
       display: flex;
       align-items: center;
       gap: 24px;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--muted);
     }
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover { color: var(--accent); }
 
     /* Buttons */
     .btn {
@@ -107,71 +113,74 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn-dark {
-      background: var(--ink);
+    .btn:active { transform: scale(0.96); }
+    .btn-pookie {
+      background: linear-gradient(135deg, #ff5c8a, #ff7aa2);
       color: #fff;
+      box-shadow: 0 8px 22px rgba(255, 92, 138, 0.28);
     }
-    .btn-dark:hover { background: #262a34; }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.72);
+    .btn-pookie:hover {
+      box-shadow: 0 10px 26px rgba(255, 92, 138, 0.38);
+      transform: translateY(-1px);
+    }
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.85);
       color: var(--ink);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
     }
-    .btn-outline:hover { background: #fff; border-color: var(--ink); }
-    .btn-sm { padding: 9px 16px; font-size: 0.84rem; }
+    .btn-soft:hover {
+      background: #fff;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-sm { padding: 9px 16px; font-size: 0.85rem; }
 
     /* Hero */
     .hero {
-      padding: 76px 0 56px;
+      padding: 72px 0 52px;
       text-align: center;
     }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(255, 92, 138, 0.08);
     }
     .hero h1 {
-      font-size: clamp(2.25rem, 5.4vw, 4rem);
-      line-height: 1.08;
+      font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+      line-height: 1.12;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      max-width: 820px;
-      margin: 0 auto 18px;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      margin: 0 auto 16px;
     }
     .serif-accent {
       font-family: "Instrument Serif", Georgia, serif;
       font-style: italic;
       font-weight: 400;
-      letter-spacing: 0;
+      color: var(--accent);
+      font-size: 1.08em;
     }
     .hero p {
       color: var(--muted);
-      font-size: 1.06rem;
-      max-width: 580px;
-      margin: 0 auto 30px;
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      font-weight: 600;
     }
     .hero-cta {
       display: flex;
@@ -183,42 +192,48 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 24px;
-      margin-top: 38px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      font-size: 0.84rem;
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .meta-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
       color: var(--muted);
-      font-weight: 500;
     }
 
     /* Sections */
-    section { padding: 54px 0; }
+    section { padding: 48px 0; }
     .section-top {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .section-top h2 {
-      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
-      letter-spacing: -0.025em;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.15;
     }
     .section-top p {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
+      font-weight: 600;
       max-width: 460px;
     }
 
-    /* Glass Cards */
+    /* Frosted Pookie Cards */
     .glass-card {
       background: var(--surface);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
@@ -234,71 +249,68 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s ease;
     }
+    .product-card:hover { transform: translateY(-3px); }
     .product-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
+      background: var(--lavender);
+      color: #6d4aff;
     }
-    .tag-accent {
-      border-color: rgba(225, 29, 72, 0.25);
+    .tag-pink {
+      background: var(--accent-soft);
       color: var(--accent);
-      background: rgba(225, 29, 72, 0.05);
     }
     .product-card h3 {
-      font-size: 1.35rem;
-      letter-spacing: -0.02em;
+      font-size: 1.38rem;
+      font-weight: 800;
       margin-bottom: 8px;
     }
     .product-desc {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.93rem;
+      font-weight: 600;
       margin-bottom: 18px;
     }
     .feature-list {
       list-style: none;
       display: grid;
       gap: 9px;
-      margin-bottom: 24px;
-      font-size: 0.88rem;
-      color: #2b303a;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #463743;
     }
     .feature-list li {
       display: flex;
       align-items: flex-start;
       gap: 9px;
     }
-    .check-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--ink);
-      margin-top: 8px;
-      flex-shrink: 0;
+    .star-bullet {
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-top: 2px;
     }
     .price-line {
       display: flex;
       align-items: baseline;
       gap: 10px;
       padding-top: 16px;
-      border-top: 1px solid var(--border);
+      border-top: 1px dashed var(--border-strong);
       margin-bottom: 16px;
     }
-    .price-now { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
-    .price-old { color: var(--muted); text-decoration: line-through; font-size: 0.95rem; }
-    .price-intl { color: var(--muted); font-size: 0.82rem; margin-left: auto; }
+    .price-now { font-size: 1.8rem; font-weight: 800; color: var(--ink); }
+    .price-old { color: var(--muted); text-decoration: line-through; font-size: 0.95rem; font-weight: 600; }
+    .price-intl { color: var(--muted); font-size: 0.82rem; font-weight: 700; margin-left: auto; }
     .card-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -308,22 +320,22 @@
     /* Showcase & Reviews Gallery */
     .filter-tabs {
       display: inline-flex;
-      padding: 4px;
+      padding: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid var(--border);
       gap: 4px;
     }
     .tab-btn {
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--muted);
       transition: background 0.15s ease, color 0.15s ease;
     }
     .tab-btn.active {
-      background: var(--ink);
+      background: var(--accent);
       color: #fff;
     }
 
@@ -340,7 +352,7 @@
     .media-stage {
       position: relative;
       aspect-ratio: 16 / 10;
-      background: #efede8;
+      background: linear-gradient(135deg, #fff0f5, #f3efff);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
       cursor: pointer;
@@ -359,47 +371,39 @@
       text-align: center;
       padding: 20px;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
     .media-placeholder strong {
       display: block;
       color: var(--ink);
       margin-bottom: 4px;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
     }
     .play-pill {
       position: absolute;
       bottom: 12px;
       right: 12px;
-      background: rgba(17, 19, 24, 0.82);
+      background: rgba(43, 33, 41, 0.82);
       color: #fff;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
       border-radius: 999px;
       backdrop-filter: blur(6px);
     }
-    .media-body {
-      padding: 18px 20px 20px;
-    }
+    .media-body { padding: 18px 20px 20px; }
     .media-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin-bottom: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 5px;
       display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
-    .media-body h4 {
-      font-size: 1.02rem;
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
-    }
-    .media-body p {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
+    .media-body h4 { font-size: 1.04rem; font-weight: 800; margin-bottom: 5px; }
+    .media-body p { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
 
     /* Steps */
     .steps-grid {
@@ -407,32 +411,37 @@
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
-    .step-item {
-      padding: 22px;
-    }
+    .step-item { padding: 22px; }
     .step-index {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 1.8rem;
-      line-height: 1;
-      color: var(--ink);
-      margin-bottom: 10px;
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
     }
-    .step-item h4 { font-size: 1rem; margin-bottom: 6px; }
-    .step-item p { font-size: 0.88rem; color: var(--muted); }
+    .step-item h4 { font-size: 1.02rem; font-weight: 800; margin-bottom: 6px; }
+    .step-item p { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
 
     /* Activation Portal */
     .activate-panel {
       padding: 36px 24px;
       text-align: center;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 246, 0.85));
     }
     .activate-panel h3 {
       font-size: 1.55rem;
-      letter-spacing: -0.02em;
+      font-weight: 800;
       margin-bottom: 8px;
     }
     .activate-panel p {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
+      font-weight: 600;
       margin-bottom: 20px;
     }
     .code-form {
@@ -446,22 +455,23 @@
     .code-input {
       flex: 1;
       min-width: 210px;
-      padding: 13px 16px;
+      padding: 13px 18px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       background: #fff;
       color: var(--ink);
       font-size: 0.92rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       outline: none;
     }
-    .code-input:focus { border-color: var(--ink); }
+    .code-input:focus { border-color: var(--accent); }
     .code-status {
       margin-top: 12px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       min-height: 22px;
-      font-weight: 500;
+      font-weight: 700;
     }
 
     /* Footer */
@@ -469,9 +479,10 @@
       border-top: 1px solid var(--border);
       padding: 34px 0 46px;
       margin-top: 24px;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
+      font-weight: 600;
       color: var(--muted);
-      background: rgba(250, 249, 246, 0.85);
+      background: rgba(255, 251, 249, 0.85);
     }
     .footer-row {
       display: flex;
@@ -487,15 +498,16 @@
     }
     .footer-links button {
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
+      font-weight: 700;
     }
-    .footer-links button:hover { color: var(--ink); text-decoration: underline; }
+    .footer-links button:hover { color: var(--accent); text-decoration: underline; }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 19, 24, 0.56);
+      background: rgba(43, 33, 41, 0.45);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -506,15 +518,15 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
       width: 100%;
       max-width: 520px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 26px;
       position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 24px 60px rgba(43, 33, 41, 0.16);
     }
     .modal-wide { max-width: 780px; }
     .modal-close {
@@ -524,39 +536,40 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: #f1f0ec;
-      color: var(--ink);
-      font-size: 1.15rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 800;
       display: grid;
       place-items: center;
     }
-    .modal h3 { font-size: 1.28rem; margin-bottom: 10px; letter-spacing: -0.02em; }
-    .modal p, .modal li { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .modal h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+    .modal p, .modal li { color: var(--muted); font-size: 0.92rem; font-weight: 600; margin-bottom: 10px; }
     .modal ul { padding-left: 18px; }
 
     .field { margin-bottom: 12px; }
     .field label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       margin-bottom: 5px;
       color: var(--ink);
     }
     .field input, .field select, .field textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       background: #fff;
       color: var(--ink);
     }
     .code-snippet {
-      background: #14171f;
-      color: #e5e7eb;
+      background: #231b22;
+      color: #ffe8f0;
       padding: 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.78rem;
       overflow-x: auto;
@@ -564,18 +577,18 @@
       margin-top: 10px;
     }
     .summary-box {
-      background: #f6f5f1;
+      background: #fff6f9;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
       margin: 14px 0;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
     .lightbox-media {
       width: 100%;
       max-height: 62vh;
-      border-radius: 12px;
-      background: #111;
+      border-radius: 14px;
+      background: #1a1519;
       object-fit: contain;
       display: block;
       margin: 12px 0;
@@ -584,13 +597,13 @@
     @media (max-width: 680px) {
       .nav-links { display: none; }
       .card-btns { grid-template-columns: 1fr; }
-      .hero { padding: 54px 0 38px; }
+      .hero { padding: 52px 0 36px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Interactive 3D Background Canvas -->
+  <!-- 3D Snow, Twinkling Stars & Floating Hearts Canvas -->
   <canvas id="bg3d" aria-hidden="true"></canvas>
 
   <div class="page-layer">
@@ -598,38 +611,36 @@
     <header>
       <div class="container nav">
         <a href="#" class="brand">
-          <span class="brand-mark"></span> JUVRIX
+          <span class="brand-spark">✦</span> JUVRIX
         </a>
         <nav class="nav-links">
-          <a href="#experiences">Experiences</a>
+          <a href="#experiences">Surprises</a>
           <a href="#showcase">Demos &amp; Reviews</a>
           <a href="#how">How it Works</a>
         </nav>
-        <a href="#activate" class="btn btn-dark btn-sm">Activate Code</a>
+        <a href="#activate" class="btn btn-pookie btn-sm">Activate Code</a>
       </div>
     </header>
 
     <main class="container">
       <!-- Hero -->
       <section class="hero">
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span> Interactive Digital Gifting Studio
-        </div>
+        <div class="eyebrow">✦ Cute Interactive Digital Surprises</div>
         <h1>
-          Personalised web experiences that feel <span class="serif-accent">unforgettable.</span>
+          Make their special day feel <span class="serif-accent">truly magical.</span>
         </h1>
         <p>
-          Create a 5-screen interactive Birthday or New Year 2027 surprise website in minutes. Customise with photos, letters, and secrets—then share one private link.
+          Create a cute 5-screen interactive Birthday or New Year 2027 website with photos, secret passcode, candle-blowing cake, and a love letter—ready in minutes.
         </p>
         <div class="hero-cta">
-          <a href="#experiences" class="btn btn-dark">Explore Experiences</a>
-          <a href="#showcase" class="btn btn-outline">Watch Live Demos</a>
+          <a href="#experiences" class="btn btn-pookie">Explore Surprises</a>
+          <a href="#showcase" class="btn btn-soft">Watch Live Demos</a>
         </div>
         <div class="meta-strip">
-          <span>One-Time Activation Code</span>
-          <span>Works on Any Phone</span>
-          <span>Private Shareable Link</span>
-          <span>UPI, GPay, PhonePe &amp; Cards</span>
+          <span class="meta-pill">✦ One-Time Activation Code</span>
+          <span class="meta-pill">✦ Mobile-First &amp; Cute</span>
+          <span class="meta-pill">✦ Private Shareable Link</span>
+          <span class="meta-pill">✦ UPI, GPay &amp; PhonePe</span>
         </div>
       </section>
 
@@ -637,8 +648,8 @@
       <section id="experiences">
         <div class="section-top">
           <div>
-            <h2>Signature Experiences</h2>
-            <p>Built with real code, smooth mobile interactions, and zero design effort on your end.</p>
+            <h2>Pick Your Surprise</h2>
+            <p>Zero coding needed. Just enter your activation code, add photos &amp; memories, and share.</p>
           </div>
         </div>
 
@@ -647,18 +658,18 @@
           <article class="glass-card product-card">
             <div>
               <div class="product-head">
-                <span class="tag tag-accent">Most Popular</span>
+                <span class="tag tag-pink">Most Loved</span>
                 <span class="tag">5 Screens</span>
               </div>
               <h3>Birthday Surprise Website</h3>
               <p class="product-desc">
-                An interactive birthday journey featuring a secret passcode lock, real microphone candle-blowing cake, Polaroid wall, typewriter letter, and virtual gifts.
+                A dreamy 5-screen birthday journey with a secret passcode lock, real mic candle-blowing cake, Polaroid wall, typewriter letter, and cute virtual gifts.
               </p>
               <ul class="feature-list">
-                <li><span class="check-dot"></span>Secret passcode lock &amp; playful Yes/No entry</li>
-                <li><span class="check-dot"></span>Interactive cake with real mic candle detection</li>
-                <li><span class="check-dot"></span>4 Polaroid photos + personalised typewriter letter</li>
-                <li><span class="check-dot"></span>3 virtual gift boxes + downloadable keepsake card</li>
+                <li><span class="star-bullet">✦</span>Secret passcode lock &amp; playful Yes/No entry</li>
+                <li><span class="star-bullet">✦</span>Interactive cake with real mic candle blowing</li>
+                <li><span class="star-bullet">✦</span>4 Polaroid memories + personalised letter</li>
+                <li><span class="star-bullet">✦</span>3 virtual gift boxes + downloadable keepsake</li>
               </ul>
             </div>
             <div>
@@ -668,8 +679,8 @@
                 <span class="price-intl">$4.99 Intl.</span>
               </div>
               <div class="card-btns">
-                <button class="btn btn-outline" onclick="openDemo('birthday')">Live Demo</button>
-                <button class="btn btn-dark" onclick="openOrder('Birthday Surprise Website', '₹199')">Get Now</button>
+                <button class="btn btn-soft" onclick="openDemo('birthday')">Live Demo</button>
+                <button class="btn btn-pookie" onclick="openOrder('Birthday Surprise Website', '₹199')">Get Now</button>
               </div>
             </div>
           </article>
@@ -678,18 +689,18 @@
           <article class="glass-card product-card">
             <div>
               <div class="product-head">
-                <span class="tag">Limited Season</span>
+                <span class="tag tag-pink">New Year Special</span>
                 <span class="tag">2027 Edition</span>
               </div>
               <h3>New Year 2027 Surprise</h3>
               <p class="product-desc">
-                Wrap up 2026 memories and welcome 2027 with interactive tap fireworks, a favourite moments gallery, a personal wish letter, and a shareable keepsake.
+                Wrap up your favourite 2026 moments and welcome 2027 with interactive tap fireworks, Polaroid memories, a personal wish letter, and a keepsake card.
               </p>
               <ul class="feature-list">
-                <li><span class="check-dot"></span>Interactive countdown &amp; touch fireworks canvas</li>
-                <li><span class="check-dot"></span>2026 highlights Polaroid gallery</li>
-                <li><span class="check-dot"></span>Personalised New Year note &amp; surprise vouchers</li>
-                <li><span class="check-dot"></span>Instant private link for partners &amp; close friends</li>
+                <li><span class="star-bullet">✦</span>Interactive countdown &amp; touch fireworks</li>
+                <li><span class="star-bullet">✦</span>Best moments of 2026 Polaroid gallery</li>
+                <li><span class="star-bullet">✦</span>Personalised New Year note &amp; cute vouchers</li>
+                <li><span class="star-bullet">✦</span>Instant private link for partners &amp; besties</li>
               </ul>
             </div>
             <div>
@@ -699,8 +710,8 @@
                 <span class="price-intl">$3.99 Intl.</span>
               </div>
               <div class="card-btns">
-                <button class="btn btn-outline" onclick="openDemo('newyear')">Preview</button>
-                <button class="btn btn-dark" onclick="openOrder('New Year 2027 Surprise', '₹149')">Get Now</button>
+                <button class="btn btn-soft" onclick="openDemo('newyear')">Preview</button>
+                <button class="btn btn-pookie" onclick="openOrder('New Year 2027 Surprise', '₹149')">Get Now</button>
               </div>
             </div>
           </article>
@@ -711,8 +722,8 @@
       <section id="showcase">
         <div class="section-top">
           <div>
-            <h2>Live Demos &amp; Buyer Reviews</h2>
-            <p>Watch real screen recordings of our interactive websites and verified buyer feedback.</p>
+            <h2>Live Demos &amp; Buyer Love</h2>
+            <p>See how our interactive surprises look on real phones and what buyers say.</p>
           </div>
           <div class="filter-tabs" role="tablist">
             <button class="tab-btn active" onclick="filterShowcase('all', this)">All</button>
@@ -729,29 +740,29 @@
         <div class="section-top">
           <div>
             <h2>How It Works</h2>
-            <p>Four steps from purchase to a live, private link.</p>
+            <p>Four tiny steps to make someone smile.</p>
           </div>
         </div>
         <div class="steps-grid">
           <div class="glass-card step-item">
-            <div class="step-index">01</div>
-            <h4>Purchase Experience</h4>
-            <p>Pick Birthday or New Year 2027 and pay securely via UPI, GPay, PhonePe, or Card.</p>
+            <div class="step-index">1</div>
+            <h4>Pick &amp; Pay</h4>
+            <p>Choose Birthday or New Year 2027 and pay easily via UPI, GPay, PhonePe, or Card.</p>
           </div>
           <div class="glass-card step-item">
-            <div class="step-index">02</div>
-            <h4>Receive Unique Code</h4>
-            <p>Get a one-time activation code like <strong>BDAY-X7K9-P2M8</strong>.</p>
+            <div class="step-index">2</div>
+            <h4>Get Your Code</h4>
+            <p>Receive a unique one-time activation code like <strong>BDAY-X7K9-P2M8</strong>.</p>
           </div>
           <div class="glass-card step-item">
-            <div class="step-index">03</div>
-            <h4>Personalise Live</h4>
-            <p>Enter your code, add names, photos, letter, gifts, and preview every screen.</p>
+            <div class="step-index">3</div>
+            <h4>Add Memories</h4>
+            <p>Enter your code, upload photos, write your letter, and preview everything live.</p>
           </div>
           <div class="glass-card step-item">
-            <div class="step-index">04</div>
-            <h4>Publish &amp; Share</h4>
-            <p>Lock your private link, share it with them, and your code expires automatically.</p>
+            <div class="step-index">4</div>
+            <h4>Share the Link</h4>
+            <p>Publish your private URL and send it to them—your code expires safely after use.</p>
           </div>
         </div>
       </section>
@@ -759,11 +770,11 @@
       <!-- Activation Code Portal -->
       <section id="activate">
         <div class="glass-card activate-panel">
-          <h3>Have an Activation Code?</h3>
-          <p>Enter your JUVRIX license code to unlock your personalisation dashboard.</p>
+          <h3>Have an Activation Code? ✦</h3>
+          <p>Enter your JUVRIX license code below to open your personalisation dashboard.</p>
           <form class="code-form" onsubmit="verifyCode(event)">
             <input id="codeInput" class="code-input" type="text" placeholder="BDAY-XXXX-XXXX" maxlength="24" required />
-            <button type="submit" class="btn btn-dark">Verify Code</button>
+            <button type="submit" class="btn btn-pookie">Verify Code</button>
           </form>
           <div id="codeStatus" class="code-status"></div>
         </div>
@@ -773,14 +784,14 @@
     <!-- Footer -->
     <footer>
       <div class="container footer-row">
-        <div>© 2026 <strong>JUVRIX</strong> — Digital Products Studio, India.</div>
+        <div>© 2026 <strong>JUVRIX</strong> — Made with care in India.</div>
         <div class="footer-links">
           <button onclick="openLegal('about')">About</button>
           <button onclick="openLegal('contact')">Contact</button>
           <button onclick="openLegal('privacy')">Privacy</button>
           <button onclick="openLegal('terms')">Terms</button>
           <button onclick="openLegal('refund')">Refund Policy</button>
-          <button onclick="openOwnerStudio()" style="font-weight:600;color:var(--ink);">Owner Studio</button>
+          <button onclick="openOwnerStudio()" style="color:var(--accent);">Owner Studio</button>
         </div>
       </div>
     </footer>
@@ -790,14 +801,14 @@
   <div id="orderModal" class="modal-backdrop" onclick="backdropClose(event, 'orderModal')">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('orderModal')" aria-label="Close">×</button>
-      <h3 id="orderTitle">Order Experience</h3>
+      <h3 id="orderTitle">Order Surprise</h3>
       <p>Instant UPI launch checkout is active via WhatsApp while automated Razorpay checkout is being integrated.</p>
       <div class="summary-box">
-        <div><strong>Experience:</strong> <span id="orderProduct"></span></div>
+        <div><strong>Surprise:</strong> <span id="orderProduct"></span></div>
         <div><strong>Launch Price:</strong> <span id="orderPrice"></span></div>
         <div style="margin-top:6px;"><strong>Delivery:</strong> Activation code / personalised link within minutes.</div>
       </div>
-      <button id="whatsappBtn" class="btn btn-dark" style="width:100%;">Continue on WhatsApp</button>
+      <button id="whatsappBtn" class="btn btn-pookie" style="width:100%;">Continue on WhatsApp</button>
     </div>
   </div>
 
@@ -811,12 +822,12 @@
     </div>
   </div>
 
-  <!-- Owner Studio Modal (Upload Preview + Code Generator for showcase.js) -->
+  <!-- Owner Studio Modal -->
   <div id="ownerModal" class="modal-backdrop" onclick="backdropClose(event, 'ownerModal')">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('ownerModal')" aria-label="Close">×</button>
       <h3>Owner Demo &amp; Review Studio</h3>
-      <p>Apne tablet se koi bhi demo video (.mp4) ya review screenshot (.jpg/.png) select karein. Yeh turant page par preview hoga aur <strong>showcase.js</strong> ke liye exact code bana dega.</p>
+      <p>Apne tablet se koi bhi demo video (.mp4) ya review screenshot (.jpg/.png) select karein. Yeh turant preview hoga aur <strong>showcase.js</strong> ke liye exact code bana dega.</p>
 
       <div class="field">
         <label>Select Video or Photo from Tablet</label>
@@ -838,16 +849,16 @@
         <textarea id="ownerCaption" rows="2" placeholder="e.g. Real screen recording on Android phone."></textarea>
       </div>
 
-      <button class="btn btn-dark" style="width:100%;" onclick="addOwnerPreview()">Preview Live &amp; Generate Code</button>
+      <button class="btn btn-pookie" style="width:100%;" onclick="addOwnerPreview()">Preview Live &amp; Generate Code</button>
 
       <div id="snippetWrap" style="display:none; margin-top:16px;">
-        <p style="font-size:0.82rem; color:var(--ink); margin-bottom:6px;">
+        <p style="font-size:0.84rem; color:var(--ink); margin-bottom:6px;">
           <strong>Sabhi buyers ko live dikhane ke liye (2 steps):</strong><br/>
-          1. Yeh file GitHub repo ke <code>media/</code> folder mein upload karein.<br/>
+          1. File ko GitHub repo ke <code>media/</code> folder mein upload karein.<br/>
           2. Neeche ka code copy karke <code>showcase.js</code> mein paste &amp; Commit karein:
         </p>
         <div id="snippetBox" class="code-snippet"></div>
-        <button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="copySnippet()">Copy Code</button>
+        <button class="btn btn-soft btn-sm" style="margin-top:8px;" onclick="copySnippet()">Copy Code</button>
       </div>
     </div>
   </div>
@@ -861,13 +872,9 @@
     </div>
   </div>
 
-  <!-- External Owner Showcase List -->
   <script src="showcase.js"></script>
 
   <script>
-    // ==========================================
-    // 1. STORE CONFIGURATION (Edit here)
-    // ==========================================
     const STORE_CONFIG = {
       whatsappNumber: "91XXXXXXXXXX", // Replace with 91 + your 10-digit WhatsApp number
       supportEmail: "support@juvrix.com",
@@ -875,7 +882,6 @@
       newYearDemoUrl: ""
     };
 
-    // Fallback items if showcase.js is not uploaded yet
     const showcaseItems = Array.isArray(window.JUVRIX_SHOWCASE) ? [...window.JUVRIX_SHOWCASE] : [
       {
         type: "video",
@@ -903,28 +909,19 @@
         ? showcaseItems
         : showcaseItems.filter(item => item.category === activeFilter);
 
-      grid.innerHTML = filtered.map((item, idx) => {
+      grid.innerHTML = filtered.map(item => {
         const realIdx = showcaseItems.indexOf(item);
         let stageHtml = "";
         if (item.src) {
-          if (item.type === "video") {
-            stageHtml = `
-              <video src="${item.src}" muted loop playsinline autoplay></video>
-              <span class="play-pill">Watch Fullscreen</span>
-            `;
-          } else {
-            stageHtml = `
-              <img src="${item.src}" alt="${escapeHtml(item.title)}" loading="lazy" />
-              <span class="play-pill">View Photo</span>
-            `;
-          }
+          stageHtml = item.type === "video"
+            ? `<video src="${item.src}" muted loop playsinline autoplay></video><span class="play-pill">Watch Fullscreen</span>`
+            : `<img src="${item.src}" alt="${escapeHtml(item.title)}" loading="lazy" /><span class="play-pill">View Photo</span>`;
         } else {
           stageHtml = `
             <div class="media-placeholder">
-              <strong>${item.type === "video" ? "Demo Video Slot" : "Review Photo Slot"}</strong>
+              <strong>${item.type === "video" ? "Demo Video Slot ✦" : "Review Photo Slot ✦"}</strong>
               Footer mein "Owner Studio" tap karke preview &amp; upload karein.
-            </div>
-          `;
+            </div>`;
         }
 
         return `
@@ -935,8 +932,7 @@
               <h4>${escapeHtml(item.title)}</h4>
               <p>${escapeHtml(item.caption)}</p>
             </div>
-          </article>
-        `;
+          </article>`;
       }).join("");
     }
 
@@ -949,33 +945,23 @@
 
     function openLightbox(idx) {
       const item = showcaseItems[idx];
-      if (!item || !item.src) {
-        openOwnerStudio();
-        return;
-      }
+      if (!item || !item.src) { openOwnerStudio(); return; }
       document.getElementById("lightboxTitle").textContent = item.title;
       document.getElementById("lightboxCaption").textContent = item.caption;
       const box = document.getElementById("lightboxContainer");
-      if (item.type === "video") {
-        box.innerHTML = `<video class="lightbox-media" src="${item.src}" controls autoplay playsinline></video>`;
-      } else {
-        box.innerHTML = `<img class="lightbox-media" src="${item.src}" alt="${escapeHtml(item.title)}" />`;
-      }
+      box.innerHTML = item.type === "video"
+        ? `<video class="lightbox-media" src="${item.src}" controls autoplay playsinline></video>`
+        : `<img class="lightbox-media" src="${item.src}" alt="${escapeHtml(item.title)}" />`;
       document.getElementById("lightboxModal").classList.add("open");
     }
 
-    // Owner Studio (Local Preview + showcase.js Snippet Generator)
     function openOwnerStudio() {
       document.getElementById("ownerModal").classList.add("open");
     }
 
     function addOwnerPreview() {
-      const fileInput = document.getElementById("ownerFile");
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) {
-        alert("Pehle apne tablet se koi video ya photo select karein.");
-        return;
-      }
+      const file = document.getElementById("ownerFile").files?.[0];
+      if (!file) { alert("Pehle apne tablet se koi video ya photo select karein."); return; }
       const isVideo = file.type.startsWith("video/");
       const category = document.getElementById("ownerCategory").value;
       const title = document.getElementById("ownerTitle").value.trim() || (isVideo ? "Live Product Demo" : "Buyer Review");
@@ -985,15 +971,13 @@
 
       showcaseItems.unshift({
         type: isVideo ? "video" : "photo",
-        category,
-        title,
-        caption,
+        category, title, caption,
         src: blobUrl,
         tag: category === "demo" ? "Live Demo" : "Buyer Review"
       });
       renderShowcase();
 
-      const snippet = `{
+      document.getElementById("snippetBox").textContent = `{
   type: "${isVideo ? "video" : "photo"}",
   category: "${category}",
   title: "${title.replace(/"/g, '\\"')}",
@@ -1001,17 +985,14 @@
   src: "media/${cleanName}",
   tag: "${category === "demo" ? "Live Demo" : "Buyer Review"}"
 },`;
-
-      document.getElementById("snippetBox").textContent = snippet;
       document.getElementById("snippetWrap").style.display = "block";
     }
 
     function copySnippet() {
-      const text = document.getElementById("snippetBox").textContent;
-      navigator.clipboard.writeText(text).then(() => alert("Code copied! Ab showcase.js mein paste kar dein."));
+      navigator.clipboard.writeText(document.getElementById("snippetBox").textContent)
+        .then(() => alert("Code copied! Ab showcase.js mein paste kar dein."));
     }
 
-    // Order, Demo, Activation & Legal
     function openOrder(product, price) {
       document.getElementById("orderTitle").textContent = "Order " + product;
       document.getElementById("orderProduct").textContent = product;
@@ -1039,34 +1020,19 @@
       const status = document.getElementById("codeStatus");
       if (code === "JUVRIX-DEMO") {
         status.style.color = "var(--success)";
-        status.textContent = "Demo code verified. Creator Dashboard (Phase 3) will unlock here.";
+        status.textContent = "✦ Demo code verified! Creator Dashboard (Phase 3) yahan unlock hoga.";
       } else {
         status.style.color = "var(--accent)";
-        status.textContent = "Invalid activation code. Please check your purchase receipt (Try: JUVRIX-DEMO).";
+        status.textContent = "Invalid activation code. Check your receipt (Try: JUVRIX-DEMO).";
       }
     }
 
     const LEGAL = {
-      about: {
-        title: "About JUVRIX",
-        html: "<p>JUVRIX is an independent Indian digital-products studio crafting personalised interactive web experiences and digital utilities.</p>"
-      },
-      contact: {
-        title: "Contact Us",
-        html: `<p>Email: ${STORE_CONFIG.supportEmail}</p><p>Support Hours: 10:00 AM – 8:00 PM IST (Monday – Saturday)</p>`
-      },
-      privacy: {
-        title: "Privacy Policy",
-        html: "<p>Customer photos, names, and personal letters are stored strictly to render your private shareable experience link and are never sold to third parties.</p>"
-      },
-      terms: {
-        title: "Terms & Conditions",
-        html: "<ul><li>Each activation code unlocks one single-use personalisation and publishing slot.</li><li>Once published, the activation code is permanently consumed.</li></ul>"
-      },
-      refund: {
-        title: "Refund & Cancellation Policy",
-        html: "<ul><li><strong>Unused Codes:</strong> Full refund within 7 days of purchase if not yet published.</li><li><strong>Published / Consumed Codes:</strong> Non-refundable once the personalised link is generated.</li></ul>"
-      }
+      about: { title: "About JUVRIX", html: "<p>JUVRIX is an independent Indian digital-products studio crafting cute, personalised interactive web experiences.</p>" },
+      contact: { title: "Contact Us", html: `<p>Email: ${STORE_CONFIG.supportEmail}</p><p>Support Hours: 10:00 AM – 8:00 PM IST (Mon–Sat)</p>` },
+      privacy: { title: "Privacy Policy", html: "<p>Customer photos, names, and personal letters are stored strictly for your private shareable link and are never sold to third parties.</p>" },
+      terms: { title: "Terms & Conditions", html: "<ul><li>Each activation code unlocks one single-use personalisation and publishing slot.</li><li>Once published, the activation code is permanently consumed.</li></ul>" },
+      refund: { title: "Refund & Cancellation Policy", html: "<ul><li><strong>Unused Codes:</strong> Full refund within 7 days of purchase if not yet published.</li><li><strong>Published Codes:</strong> Non-refundable once the personalised link is generated.</li></ul>" }
     };
 
     function openLegal(key) {
@@ -1076,18 +1042,12 @@
     }
 
     function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove("open");
+      document.getElementById(id).classList.remove("open");
       if (id === "lightboxModal") document.getElementById("lightboxContainer").innerHTML = "";
     }
 
-    function backdropClose(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
-    }
+    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+    function escapeHtml(str) { return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s])); }
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") ["orderModal","lightboxModal","ownerModal","legalModal"].forEach(closeModal);
@@ -1096,17 +1056,15 @@
     renderShowcase();
 
     // ==========================================
-    // 2. LIGHTWEIGHT INTERACTIVE 3D BACKGROUND
-    // (Pure Canvas 3D Projection — Zero External Libs, 60fps on Android Tablet)
+    // 3D POOKIE BACKGROUND: SNOW + TWINKLING STARS + HEARTS
     // ==========================================
-    (function init3DBackground() {
+    (function initPookie3D() {
       const canvas = document.getElementById("bg3d");
       const ctx = canvas.getContext("2d");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let pointerX = 0, pointerY = 0, targetX = 0, targetY = 0;
-      let scrollOffset = 0;
+      let px = 0, py = 0, tx = 0, ty = 0;
 
       function resize() {
         W = window.innerWidth;
@@ -1118,145 +1076,117 @@
       resize();
       window.addEventListener("resize", resize);
 
-      window.addEventListener("pointermove", (e) => {
-        targetX = (e.clientX / W - 0.5) * 2;
-        targetY = (e.clientY / H - 0.5) * 2;
+      window.addEventListener("pointermove", e => {
+        tx = (e.clientX / W - 0.5) * 40;
+        ty = (e.clientY / H - 0.5) * 30;
       }, { passive: true });
 
-      window.addEventListener("scroll", () => {
-        scrollOffset = window.scrollY || 0;
-      }, { passive: true });
+      const particles = [];
+      const TOTAL = 85;
 
-      // Build 3D Icosahedron vertices & edges
-      const phi = (1 + Math.sqrt(5)) / 2;
-      const icoVerts = [
-        [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
-        [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
-        [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
-      ];
-      const icoEdges = [];
-      for (let i = 0; i < icoVerts.length; i++) {
-        for (let j = i + 1; j < icoVerts.length; j++) {
-          const dx = icoVerts[i][0] - icoVerts[j][0];
-          const dy = icoVerts[i][1] - icoVerts[j][1];
-          const dz = icoVerts[i][2] - icoVerts[j][2];
-          if (Math.hypot(dx, dy, dz) < 2.1) icoEdges.push([i, j]);
+      function makeParticle(randomY = true) {
+        const roll = Math.random();
+        const kind = roll < 0.62 ? "snow" : roll < 0.88 ? "star" : "heart";
+        const z = 0.35 + Math.random() * 0.95; // 3D depth factor
+        return {
+          kind,
+          x: Math.random() * W,
+          y: randomY ? Math.random() * H : -20,
+          z,
+          size: kind === "snow" ? (2.2 + z * 4.2) : kind === "star" ? (4 + z * 5.5) : (5 + z * 5),
+          vy: (0.28 + z * 0.65) * (kind === "heart" ? 0.55 : 1),
+          swaySpeed: 0.008 + Math.random() * 0.015,
+          swayAmp: 0.4 + Math.random() * 0.8,
+          phase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.015,
+          color: kind === "snow"
+            ? (Math.random() > 0.35 ? "rgba(255, 255, 255, 0.95)" : "rgba(255, 214, 232, 0.85)")
+            : kind === "star"
+              ? (Math.random() > 0.5 ? "#ffb703" : "#ff7aa2")
+              : "#ff8fab"
+        };
+      }
+
+      for (let i = 0; i < TOTAL; i++) particles.push(makeParticle(true));
+
+      function drawSparkle(x, y, r, rot, alpha, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+          const mid = angle + Math.PI / 4;
+          ctx.lineTo(Math.cos(mid) * (r * 0.28), Math.sin(mid) * (r * 0.28));
         }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
       }
 
-      // Build 3D Cube vertices & edges
-      const cubeVerts = [
-        [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
-        [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
-      ];
-      const cubeEdges = [
-        [0,1],[1,2],[2,3],[3,0],
-        [4,5],[5,6],[6,7],[7,4],
-        [0,4],[1,5],[2,6],[3,7]
-      ];
-
-      // 3D Floating Objects
-      const shapes = [
-        { verts: icoVerts, edges: icoEdges, x: -0.34, y: -0.22, z: 4.2, scale: 0.95, rx: 0, ry: 0, sx: 0.0032, sy: 0.0045, color: "rgba(17, 19, 24, 0.13)" },
-        { verts: icoVerts, edges: icoEdges, x: 0.36, y: 0.18, z: 4.8, scale: 1.15, rx: 1, ry: 0.5, sx: -0.0026, sy: 0.0038, color: "rgba(225, 29, 72, 0.14)" },
-        { verts: cubeVerts, edges: cubeEdges, x: 0.28, y: -0.32, z: 5.2, scale: 0.75, rx: 0.5, ry: 1.2, sx: 0.004, sy: -0.003, color: "rgba(17, 19, 24, 0.10)" },
-        { verts: cubeVerts, edges: cubeEdges, x: -0.30, y: 0.32, z: 5.5, scale: 0.8, rx: 1.4, ry: 0.2, sx: -0.003, sy: -0.0035, color: "rgba(79, 70, 229, 0.12)" }
-      ];
-
-      // 3D Perspective Wave Grid
-      const gridCols = 16, gridRows = 10;
-
-      function rotate3D(v, rx, ry) {
-        let [x, y, z] = v;
-        const cosY = Math.cos(ry), sinY = Math.sin(ry);
-        const x1 = x * cosY - z * sinY;
-        const z1 = x * sinY + z * cosY;
-        const cosX = Math.cos(rx), sinX = Math.sin(rx);
-        const y2 = y * cosX - z1 * sinX;
-        const z2 = y * sinX + z1 * cosX;
-        return [x1, y2, z2];
+      function drawHeart(x, y, s, rot, alpha, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.3);
+        ctx.bezierCurveTo(-s, -s * 0.45, -s * 0.55, -s * 1.15, 0, -s * 0.4);
+        ctx.bezierCurveTo(s * 0.55, -s * 1.15, s, -s * 0.45, 0, s * 0.3);
+        ctx.fill();
+        ctx.restore();
       }
 
-      let t = 0;
-      function render() {
+      function animate() {
         if (!document.hidden) {
           ctx.clearRect(0, 0, W, H);
-          pointerX += (targetX - pointerX) * 0.05;
-          pointerY += (targetY - pointerY) * 0.05;
-          if (!reducedMotion) t += 0.015;
+          px += (tx - px) * 0.04;
+          py += (ty - py) * 0.04;
 
-          const fov = Math.min(W, H) * 0.92;
-
-          // 1. Subtle 3D Perspective Wave Floor
-          ctx.strokeStyle = "rgba(17, 19, 24, 0.055)";
-          ctx.lineWidth = 1;
-          const pts = [];
-          for (let r = 0; r < gridRows; r++) {
-            pts[r] = [];
-            for (let c = 0; c < gridCols; c++) {
-              const gx = (c - (gridCols - 1) / 2) * 0.9;
-              const gz = 3.2 + r * 0.75;
-              const wave = Math.sin(c * 0.45 + t) * Math.cos(r * 0.45 + t * 0.8) * 0.26;
-              const gy = 2.1 + wave + pointerY * 0.25;
-              const px = W * 0.5 + ((gx - pointerX * 0.6) / gz) * fov;
-              const py = H * 0.52 + (gy / gz) * fov;
-              pts[r][c] = [px, py];
-            }
-          }
-          ctx.beginPath();
-          for (let r = 0; r < gridRows; r++) {
-            for (let c = 0; c < gridCols; c++) {
-              if (c + 1 < gridCols) {
-                ctx.moveTo(pts[r][c][0], pts[r][c][1]);
-                ctx.lineTo(pts[r][c + 1][0], pts[r][c + 1][1]);
-              }
-              if (r + 1 < gridRows) {
-                ctx.moveTo(pts[r][c][0], pts[r][c][1]);
-                ctx.lineTo(pts[r + 1][c][0], pts[r + 1][c][1]);
-              }
-            }
-          }
-          ctx.stroke();
-
-          // 2. Floating 3D Geometric Solids
-          const scrollShift = (scrollOffset * 0.00035);
-          for (const s of shapes) {
+          for (const p of particles) {
             if (!reducedMotion) {
-              s.rx += s.sx;
-              s.ry += s.sy;
+              p.phase += p.swaySpeed;
+              p.y += p.vy;
+              p.x += Math.sin(p.phase) * p.swayAmp;
+              p.rot += p.vrot;
             }
-            const projected = s.verts.map(v => {
-              const r = rotate3D(v, s.rx + pointerY * 0.35 + scrollShift, s.ry + pointerX * 0.35);
-              const wx = r[0] * s.scale + s.x * (W / H) * 3.2 - pointerX * 0.35;
-              const wy = r[1] * s.scale + s.y * 3.0 - pointerY * 0.35 + Math.sin(t + s.z) * 0.14;
-              const wz = r[2] * s.scale + s.z;
-              return [
-                W * 0.5 + (wx / wz) * fov,
-                H * 0.5 + (wy / wz) * fov
-              ];
-            });
 
-            ctx.strokeStyle = s.color;
-            ctx.lineWidth = 1.15;
-            ctx.beginPath();
-            for (const [a, b] of s.edges) {
-              ctx.moveTo(projected[a][0], projected[a][1]);
-              ctx.lineTo(projected[b][0], projected[b][1]);
+            if (p.y > H + 25) {
+              p.y = -20;
+              p.x = Math.random() * W;
             }
-            ctx.stroke();
+            if (p.x > W + 25) p.x = -20;
+            if (p.x < -25) p.x = W + 20;
 
-            // Subtle vertex dots
-            ctx.fillStyle = s.color;
-            for (const [px, py] of projected) {
+            const drawX = p.x + px * p.z;
+            const drawY = p.y + py * p.z;
+
+            if (p.kind === "snow") {
+              ctx.save();
+              ctx.globalAlpha = 0.55 + p.z * 0.35;
+              ctx.shadowColor = "rgba(255, 143, 171, 0.35)";
+              ctx.shadowBlur = 8 * p.z;
+              ctx.fillStyle = p.color;
               ctx.beginPath();
-              ctx.arc(px, py, 2, 0, Math.PI * 2);
+              ctx.arc(drawX, drawY, p.size, 0, Math.PI * 2);
               ctx.fill();
+              ctx.restore();
+            } else if (p.kind === "star") {
+              const twinkle = 0.35 + (Math.sin(p.phase * 2.2) + 1) * 0.32;
+              drawSparkle(drawX, drawY, p.size, p.rot, twinkle, p.color);
+            } else {
+              drawHeart(drawX, drawY, p.size, Math.sin(p.phase) * 0.25, 0.28 + p.z * 0.25, p.color);
             }
           }
         }
-        requestAnimationFrame(render);
+        requestAnimationFrame(animate);
       }
-      render();
+      animate();
     })();
   </script>
 </body>
