@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JUVRIX — Interactive Digital Surprises & Experiences</title>
+  <meta name="description" content="Send unforgettable interactive Birthday & New Year digital surprise websites. Personalise in minutes, share a unique link." />
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --surface: #131724;
+      --surface-2: #1b2133;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f5f9;
+      --muted: #9aa4b8;
+      --accent: #ff4d79;
+      --accent-2: #7c5cff;
+      --gold: #ffb84d;
+      --success: #22c55e;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, rgba(124, 92, 255, 0.14), transparent 45%),
+                  radial-gradient(circle at top left, rgba(255, 77, 121, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 13, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 77, 121, 0.25);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.25); }
+    .btn-sm { padding: 8px 14px; font-size: 0.85rem; border-radius: 10px; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(124, 92, 255, 0.14);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      color: #d6ccff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      max-width: 780px;
+      margin: 0 auto 16px;
+      letter-spacing: -0.02em;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #ff7aa2, #a890ff, #ffd07b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      margin-bottom: 8px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .card.featured {
+      border-color: rgba(255, 77, 121, 0.45);
+      box-shadow: 0 12px 36px rgba(255, 77, 121, 0.1);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+    .badge-hot { background: rgba(255, 77, 121, 0.16); color: #ff8aa7; }
+    .badge-new { background: rgba(255, 184, 77, 0.16); color: #ffd280; }
+    .badge-soon { background: rgba(154, 164, 184, 0.14); color: var(--muted); }
+
+    .preview-box {
+      height: 150px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+    .preview-bday {
+      background: linear-gradient(135deg, rgba(255, 77, 121, 0.22), rgba(124, 92, 255, 0.22));
+    }
+    .preview-ny {
+      background: linear-gradient(135deg, rgba(255, 184, 77, 0.2), rgba(124, 92, 255, 0.22));
+    }
+    .preview-emoji { font-size: 2.3rem; margin-bottom: 6px; }
+    .preview-caption { font-size: 0.82rem; color: #dbe2f0; font-weight: 600; }
+
+    .card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .card-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .features {
+      list-style: none;
+      margin-bottom: 20px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #d4dceb;
+    }
+    .features li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .price { font-size: 1.65rem; font-weight: 800; }
+    .price-old { color: var(--muted); text-decoration: line-through; font-size: 0.95rem; }
+    .price-note { color: var(--muted); font-size: 0.8rem; }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(124, 92, 255, 0.2);
+      color: #c5b6ff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .step-card h4 { margin-bottom: 6px; font-size: 1rem; }
+    .step-card p { color: var(--muted); font-size: 0.88rem; }
+
+    /* Activation Banner */
+    .activate-box {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.16), rgba(255, 77, 121, 0.12));
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .activate-box h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .activate-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .code-form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .code-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      outline: none;
+    }
+    .code-input:focus { border-color: var(--accent-2); }
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      min-height: 22px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .legal-links button {
+      background: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 0;
+    }
+    .legal-links button:hover { color: var(--text); text-decoration: underline; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+    .modal h3 { margin-bottom: 10px; font-size: 1.25rem; }
+    .modal p, .modal li { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .modal ul { padding-left: 18px; }
+    .order-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 520px) {
+      .nav-actions .hide-mobile { display: none; }
+      .card-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span> JUVRIX
+      </a>
+      <div class="nav-actions">
+        <a href="#products" class="btn btn-secondary btn-sm hide-mobile">Experiences</a>
+        <a href="#activate" class="btn btn-primary btn-sm">Activate Code</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="container">
+    <section class="hero">
+      <div class="pill">✨ Interactive Digital Gifting Studio</div>
+      <h1>Turn Special Moments Into <span class="gradient-text">Interactive Websites</span></h1>
+      <p>Skip boring text forwards. Personalise a 5-screen interactive Birthday or New Year 2027 surprise in minutes and share a private link they will never forget.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-primary">Explore Experiences</a>
+        <a href="#activate" class="btn btn-secondary">Have an Activation Code?</a>
+      </div>
+      <div class="trust-bar">
+        <span>⚡ Ready in 5 Minutes</span>
+        <span>📱 Mobile-First Design</span>
+        <span>🔒 Private Shareable Link</span>
+        <span>💳 UPI &amp; Cards Supported</span>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products">
+      <div class="section-head">
+        <h2>Featured Digital Experiences</h2>
+        <p>One-time purchase. Unique activation code. Zero coding required.</p>
+      </div>
+
+      <div class="grid">
+        <!-- Product 1: Birthday -->
+        <article class="card featured">
+          <div>
+            <span class="badge badge-hot">Most Popular</span>
+            <div class="preview-box preview-bday">
+              <div class="preview-emoji">🎂🕯️🎁</div>
+              <div class="preview-caption">5 Interactive Screens • Mic Candle Blow • Keepsake</div>
+            </div>
+            <h3>Birthday Surprise Website</h3>
+            <p class="card-desc">A complete 5-screen interactive birthday journey with secret passcode, blow-the-candle mic interaction, Polaroid memories, typewriter letter, and virtual gifts.</p>
+            <ul class="features">
+              <li>Secret Passcode Lock &amp; Interactive Yes/No Screen</li>
+              <li>Real Microphone Candle-Blowing Cake</li>
+              <li>4 Polaroid Photos + Personalised Letter</li>
+              <li>3 Virtual Gift Boxes + Downloadable Keepsake</li>
+            </ul>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">₹199</span>
+              <span class="price-old">₹499</span>
+              <span class="price-note">($4.99 Intl.)</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-secondary" onclick="openDemo('birthday')">Live Demo</button>
+              <button class="btn btn-primary" onclick="openOrder('Birthday Surprise Website', '₹199')">Get Now</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Product 2: New Year 2027 -->
+        <article class="card">
+          <div>
+            <span class="badge badge-new">New Year 2027 Special</span>
+            <div class="preview-box preview-ny">
+              <div class="preview-emoji">🎆🥂✨</div>
+              <div class="preview-caption">2026 Recap • Fireworks • 2027 Wishes Card</div>
+            </div>
+            <h3>New Year 2027 Surprise</h3>
+            <p class="card-desc">Celebrate 2026 memories and welcome 2027 with an interactive fireworks reveal, favourite moments gallery, personal note, and downloadable 2027 keepsake.</p>
+            <ul class="features">
+              <li>Interactive Countdown &amp; Tap Fireworks</li>
+              <li>Best Moments of 2026 Polaroid Wall</li>
+              <li>Personalised New Year Letter &amp; Wishes</li>
+              <li>Instant Private Link for Friends &amp; Partners</li>
+            </ul>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">₹149</span>
+              <span class="price-old">₹399</span>
+              <span class="price-note">($3.99 Intl.)</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-secondary" onclick="openDemo('newyear')">Preview</button>
+              <button class="btn btn-primary" onclick="openOrder('New Year 2027 Surprise', '₹149')">Get Now</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <div class="section-head">
+        <h2>How JUVRIX Works</h2>
+        <p>From purchase to a live personalised surprise in 4 simple steps.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Choose &amp; Purchase</h4>
+          <p>Select your digital experience and complete payment via UPI, GPay, PhonePe, or Card.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Get Activation Code</h4>
+          <p>Receive a unique one-time activation code (e.g., <strong>BDAY-X7K9-P2M8</strong>).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Personalise &amp; Preview</h4>
+          <p>Enter your code, add names, photos, personal letter, gifts, and preview live.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Publish &amp; Share</h4>
+          <p>Click Generate to lock your unique private URL and send it to your recipient.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activation Code Portal -->
+    <section id="activate">
+      <div class="activate-box">
+        <h3>Already Have an Activation Code?</h3>
+        <p>Enter your unique JUVRIX license code below to open your personalisation dashboard.</p>
+        <form class="code-form" onsubmit="handleActivation(event)">
+          <input
+            id="codeInput"
+            class="code-input"
+            type="text"
+            placeholder="BDAY-XXXX-XXXX"
+            maxlength="24"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Verify Code</button>
+        </form>
+        <div id="codeStatus" class="status-msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>JUVRIX</strong>. Independent Digital Products Studio (India).</div>
+      <div class="legal-links">
+        <button onclick="openLegal('about')">About</button>
+        <button onclick="openLegal('contact')">Contact</button>
+        <button onclick="openLegal('privacy')">Privacy Policy</button>
+        <button onclick="openLegal('terms')">Terms</button>
+        <button onclick="openLegal('refund')">Refund Policy</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal-backdrop" onclick="backdropClose(event, 'orderModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('orderModal')" aria-label="Close">×</button>
+      <h3 id="orderTitle">Order Experience</h3>
+      <p>Automated UPI checkout is being finalised. You can place an instant launch order directly below:</p>
+      <div class="order-box">
+        <div><strong>Product:</strong> <span id="orderProduct"></span></div>
+        <div><strong>Launch Price:</strong> <span id="orderPrice"></span></div>
+        <div style="margin-top:8px;"><strong>Delivery:</strong> Unique Activation Code / Live Link within minutes.</div>
+      </div>
+      <button id="whatsappOrderBtn" class="btn btn-primary" style="width:100%;">Continue to Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Legal Modal -->
+  <div id="legalModal" class="modal-backdrop" onclick="backdropClose(event, 'legalModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('legalModal')" aria-label="Close">×</button>
+      <h3 id="legalTitle">Policy</h3>
+      <div id="legalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // JUVRIX STORE CONFIG (Edit your details here)
+    // ==========================================
+    const STORE_CONFIG = {
+      whatsappNumber: "91XXXXXXXXXX", // Replace with 91 + your 10-digit WhatsApp number
+      supportEmail: "support@juvrix.com",
+      birthdayDemoUrl: "", // Paste your Birthday demo URL here once uploaded
+      newYearDemoUrl: ""   // Paste your New Year demo URL here once uploaded
+    };
+
+    function openOrder(product, price) {
+      document.getElementById("orderTitle").textContent = "Order " + product;
+      document.getElementById("orderProduct").textContent = product;
+      document.getElementById("orderPrice").textContent = price;
+
+      const btn = document.getElementById("whatsappOrderBtn");
+      btn.onclick = () => {
+        if (STORE_CONFIG.whatsappNumber.includes("X")) {
+          alert("Setup Note: STORE_CONFIG mein apna WhatsApp number update karein.");
+          return;
+        }
+        const msg = encodeURIComponent(`Hi JUVRIX! I want to order "${product}" (${price}). Please share payment details.`);
+        window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${msg}`, "_blank");
+      };
+
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function openDemo(type) {
+      const url = type === "birthday" ? STORE_CONFIG.birthdayDemoUrl : STORE_CONFIG.newYearDemoUrl;
+      if (url) {
+        window.open(url, "_blank");
+      } else {
+        alert("Live Demo link abhi connect ho raha hai. Phase 2 mein humara 5-screen demo yahin link hoga!");
+      }
+    }
+
+    function handleActivation(e) {
+      e.preventDefault();
+      const input = document.getElementById("codeInput").value.trim().toUpperCase();
+      const status = document.getElementById("codeStatus");
+
+      if (input === "JUVRIX-DEMO") {
+        status.style.color = "#22c55e";
+        status.textContent = "✓ Demo code verified! Creator Dashboard (Phase 3) yahan open hoga.";
+      } else {
+        status.style.color = "#ff7aa2";
+        status.textContent = "✕ Invalid activation code. Please check your purchase receipt (Try: JUVRIX-DEMO).";
+      }
+    }
+
+    const LEGAL_CONTENT = {
+      about: {
+        title: "About JUVRIX",
+        html: "<p>JUVRIX is an independent Indian digital-products studio building interactive personalised web experiences, digital gifts, and web utilities.</p><p>Each personalised experience is delivered via a unique one-time activation code and hosted on a private shareable link.</p>"
+      },
+      contact: {
+        title: "Contact Us",
+        html: `<p>For order support, activation code issues, or business inquiries:</p><ul><li>Email: ${STORE_CONFIG.supportEmail}</li><li>Support Hours: 10:00 AM – 8:00 PM IST (Mon–Sat)</li></ul>`
+      },
+      privacy: {
+        title: "Privacy Policy",
+        html: "<p>We collect only the information required to deliver and personalise your digital experience (names, messages, and uploaded photos).</p><p>Customer photos and personal letters are hosted strictly for your private shareable link and are never sold or shared with third-party advertisers.</p>"
+      },
+      terms: {
+        title: "Terms & Conditions",
+        html: "<ul><li>Each activation code grants a single-use license to personalise and publish one interactive webpage.</li><li>Once published, the activation code is permanently consumed and cannot be reused.</li><li>Users are responsible for ensuring uploaded photos and text do not violate copyright or applicable laws.</li></ul>"
+      },
+      refund: {
+        title: "Refund & Cancellation Policy",
+        html: "<ul><li><strong>Unused Activation Codes:</strong> Eligible for a full refund within 7 days of purchase if the code has not been used to publish a page.</li><li><strong>Consumed / Published Codes:</strong> Because digital personalisation is delivered immediately upon publishing, consumed activation codes are non-refundable.</li><li>For technical issues, contact support within 48 hours for a free replacement or fix.</li></ul>"
+      }
+    };
+
+    function openLegal(key) {
+      const item = LEGAL_CONTENT[key];
+      document.getElementById("legalTitle").textContent = item.title;
+      document.getElementById("legalBody").innerHTML = item.html;
+      document.getElementById("legalModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("orderModal");
+        closeModal("legalModal");
+      }
+    });
+  </script>
+</body>
+</html>
